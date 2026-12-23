@@ -35,6 +35,9 @@ async function sync(){if(!meta.url)return;if(busy){again=true;return}busy=true;s
   say({state:'ok',at:Date.now(),err:''})}
  catch(e){say({state:'wait',err:e?.code||'net'})}
  busy=false;if(again){again=false;sync()}}
+S.call=call;S.ready=open;
+S.rekey=async key=>{await setMeta({key});await sync()};
+S.wipe=async()=>{await open();const t=D.transaction(['docs','out','meta'],'readwrite');for(const k of['docs','out','meta'])t.objectStore(k).clear();await done(t);base=new Map;out=[];meta={};fire()};
 S.sync=sync;S.meta=()=>meta;S.setMeta=async o=>{await open();await setMeta(o)};S.empty=()=>!view.size;
 // الربط: اللي متسجل هنا قبل الربط بيتبعت هو كمان
 S.link=async(url,key)=>{await open();await call(url,{key,since:0,ops:[],ping:true});

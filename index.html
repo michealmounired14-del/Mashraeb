@@ -93,7 +93,7 @@ form.new{display:grid;gap:18px;max-width:760px;margin-inline:auto}.new label>spa
 </style>
 <div id="t-tabs" hidden><div class="narrow"><div class="row sp"><h2>الحسابات</h2><button class="line" id="copyAll">انسخ الكشف</button></div><input id="find" type="search" placeholder="دوّر على اسم" aria-label="دوّر على اسم" style="margin-top:12px"></div><div id="people" class="list"></div></div>
 <div id="t-shifts" hidden><div class="narrow"><h2>الشيفت الحالي</h2><div id="shNow"></div><h2>ملخص</h2><div class="row chips" id="pdC" style="margin-top:10px"></div><div id="pdB" style="margin-top:12px"></div><h2>الشيفتات القديمة</h2><label><small>دوّر بالتاريخ</small><input type="date" id="shDay"></label></div><div id="shOld" class="list"></div><div id="staffBox" class="narrow" hidden><div class="row sp" style="margin-top:26px"><h2 style="margin:0">أسماء وباسوردات الشيفت</h2><button class="line" id="stAdd">ضيف اسم</button></div><div id="staffL" class="list"></div></div>
- <div class="narrow"><h2>الموبايلات والنسخة الاحتياطية</h2><p id="lkS" style="margin:8px 0 12px"></p><div class="row"><button class="go" id="lkGo">اربط الموبايلات</button><button class="line" id="lkCopy">انسخ كود الربط</button><button class="line" id="lkNow">زامن دلوقتي</button><button class="line" id="lkOff">افصل الربط</button></div>
+ <div class="narrow"><h2>الموبايلات والنسخة الاحتياطية</h2><p id="lkS" style="margin:8px 0 12px"></p><div class="row"><button class="go" id="lkGo">اربط الموبايلات</button><button class="line" id="lkCopy">انسخ كود الربط</button><button class="line" id="lkNow">زامن دلوقتي</button><button class="line" id="lkOff">افصل الربط</button><button class="line" id="lkOut" hidden>خروج من الموبايل ده</button></div>
  <div class="row" style="margin-top:8px"><button class="line" id="bkSave">نزّل نسخة احتياطية</button><button class="line" id="bkOpen">رجّع نسخة</button><input type="file" id="bkF" accept=".json,application/json" hidden></div></div></div>
 <div id="t-items" hidden><div class="narrow row sp"><h2>الأصناف والأسعار</h2><button class="go" id="addItem">صنف جديد</button></div><div id="items"></div></div>
 </main>
@@ -134,6 +134,8 @@ dialog form{display:grid;gap:14px}.due{background:var(--red);color:#fff;border-r
  <label><span>كود الربط من موبايل تاني، أو لينك الشيت</span><input id="lU" dir="ltr" autocomplete="off" placeholder="https://script.google.com/…/exec"></label><label id="lKw"><span>كلمة الربط</span><input id="lK" autocomplete="off" dir="auto" maxlength="60"></label>
  <small>كلمة الربط من اختيارك، 6 حروف على الأقل. أول موبايل بيحددها، والباقي بيستخدم نفسها.</small><button class="go" id="lGo">اربط</button></form></dialog>
 <dialog id="dA" aria-labelledby="aT"><form id="aF" autocomplete="off"><div class="row sp"><h2 id="aT">باسورد المدير</h2><button type="button" class="line" data-x>اقفل</button></div><label><span>الباسورد</span><input id="aP" type="password" autocomplete="off" maxlength="60"></label><button class="go">افتح</button></form></dialog>
+<style>#dG{width:min(440px,100%);margin:auto;border-radius:24px;padding:26px 20px}#gF{display:grid;gap:14px;text-align:center}#gF label{text-align:start}#gI svg{width:84px;height:108px}#gM{color:var(--soft);margin:0}#dG::backdrop{background:var(--red)}</style>
+<dialog id="dG" aria-labelledby="gT"><form id="gF" autocomplete="off"><div id="gI"></div><h2 id="gT">دفتر المشاريب</h2><p id="gM"></p><label id="gNw" hidden><span>الاسم</span><input id="gN" maxlength="40" autocomplete="username"></label><label id="gPw" hidden><span>الباسورد</span><input id="gP" type="password" maxlength="60" autocomplete="current-password"></label><button class="go endb" id="gGo" disabled>…</button></form></dialog>
 <dialog id="dB" aria-labelledby="bT"><form id="bF" autocomplete="off"><div class="row sp"><h2 id="bT">بداية شيفت جديد</h2><button type="button" class="line" data-x>اقفل</button></div><p id="bNow"></p>
  <label><span>الاسم</span><select id="bN"></select></label><label><span>الباسورد</span><input id="bP" type="password" autocomplete="off" maxlength="60"></label><label><span>الفكة اللي في الدرج دلوقتي</span><input id="bO" inputmode="decimal" autocomplete="off" placeholder="0"></label><small id="bOh"></small><button class="go">ابدأ الشيفت</button></form></dialog>
 <dialog id="dS" aria-labelledby="sT"><form id="sF" autocomplete="off"><div class="row sp"><h2 id="sT"></h2><button type="button" class="line" data-x>اقفل</button></div>
@@ -164,7 +166,7 @@ dialog form{display:grid;gap:14px}.due{background:var(--red);color:#fff;border-r
  <div id="vLive" aria-live="polite"></div><button class="go" id="vGo"></button><div id="vOut"></div></dialog>
 <div id="toast" role="status" hidden><span></span><button hidden>تراجع</button></div>
 
-<script src="store.js"></script><script src="say.js"></script>
+<script src="config.js"></script><script src="store.js"></script><script src="say.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), C=window.claude;
@@ -186,7 +188,7 @@ let db=null,tab='orders',cur=null,curItem=null,picked=false;
 const D={products:new Map,people:new Map,log:new Map,staff:new Map,shifts:new Map},fresh={},chain={},made=new Set;
 let orders=[],pays=[],gone=[],goneP=[],stock=[],draft={cart:{},edit:null};
 const ready=()=>db&&fresh.products&&fresh.people&&fresh.log&&fresh.staff&&fresh.shifts;
-let unlocked=false,after=null;const admin=()=>unlocked||!D.staff.size,asAdmin=f=>{if(admin())return f();after=f;$('aP').value='';$('dA').showModal()};
+let unlocked=false,after=null;const admin=()=>unlocked||!D.staff.size||!!D.staff.get(Store.meta().me)?.adm,asAdmin=f=>{if(admin())return f();after=f;$('aP').value='';$('dA').showModal()};
 let owner=true,curStaff=null,curRep=null;
 const opens=()=>[...D.shifts].filter(([,x])=>!x.end).sort((a,b)=>b[1].start-a[1].start);
 const cs=()=>opens()[0]?.[0]||null;
@@ -261,7 +263,7 @@ function openStart(){if(!ready())return toast('لسه مش متصل بالدفت
  if(cs())return openEnd(cs());
  const last=[...D.shifts.values()].filter(x=>x.count!=null).sort((a,b)=>b.end-a.end)[0];$('bO').value='';$('bOh').textContent=last?`آخر شيفت (${last.name}) اتقفل وفي الدرج ${money(last.count)}.`:'';
  $('bNow').hidden=navigator.onLine!==false;$('bNow').textContent='إنت من غير نت. لو حد فتح شيفت على موبايل تاني مش هتعرفوا غير لما النت يرجع، فابدأ الشيفت من موبايل واحد.';
- put($('bN'),[...D.staff].map(([id,x])=>`<option value="${esc(id)}">${esc(x.name)}</option>`).join(''));$('bP').value='';if(!$('dB').open)$('dB').showModal()}
+ put($('bN'),[...D.staff].map(([id,x])=>`<option value="${esc(id)}">${esc(x.name)}</option>`).join(''));if(D.staff.has(window.Store?.meta().me))$('bN').value=Store.meta().me;$('bP').value='';if(!$('dB').open)$('dB').showModal()}
 function openStaff(id){curStaff=id;$('sT').textContent=id?'تعديل الاسم والباسورد':D.staff.size?'ضيف اسم':'ضيف المدير';$('sN').value=id?D.staff.get(id).name:'';$('sP').value='';$('sP').placeholder=id?'سيبه فاضي لو مش هتغيّره':'';$('sDel').hidden=!id||!!D.staff.get(id)?.adm;$('dS').showModal()}
 function drawOrders(){drawLow();
  const today=dayOf(Date.now()),sh=cs(),live=orders.filter(o=>o.s<2),done=orders.filter(o=>o.s===2&&sh&&o.sh===sh).reverse();
@@ -567,7 +569,8 @@ const ERR={key:'كلمة الربط غلط.',html:'اللينك مش راد. ر�
 const netDraw=()=>{const s=Store.status,on=!!Store.meta().url,bad=on&&s.state==='wait'&&s.err&&s.err!=='net',off=on&&s.pending>0&&s.state==='wait';
  $('net').hidden=!(bad||off);$('net').textContent=bad?'المزامنة واقفة: '+(ERR[s.err]||ERR.server):off?`شغال من غير نت. ${s.pending} تسجيل هيتبعت أول ما النت يرجع.`:'';
  $('lkS').textContent=!on?'الموبايل ده شغال لوحده، والبيانات عليه هو بس.':s.state==='sync'&&!s.at?'بيزامن…':s.at?`مربوط. آخر مزامنة ${clock(s.at)}${s.pending?'، وفيه '+s.pending+' مستني':''}.`:'مربوط، ومستني النت.';
- $('lkGo').hidden=on;for(const k of['lkCopy','lkNow','lkOff'])$(k).hidden=!on};
+ $('lkGo').hidden=on;for(const k of['lkCopy','lkNow','lkOff'])$(k).hidden=!on;
+ if(CFG){$('lkGo').hidden=$('lkCopy').hidden=$('lkOff').hidden=true;$('lkOut').hidden=!on;const me=D.staff.get(Store.meta().me)?.name;if(on&&me)$('lkS').textContent=$('lkS').textContent.replace('مربوط','داخل باسم '+me);if(on&&s.err==='key'&&!$('dG').open)showGate('again')}else $('lkOut').hidden=true};
 Store.onstatus=netDraw;
 const openLink=()=>{$('lU').value='';$('lK').value='';$('lKw').hidden=false;$('dL').showModal()};
 const code=t=>{const m=/DRINKS:([A-Za-z0-9+/=]+)/.exec(t);if(!m)return null;try{return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0))))}catch{return null}};
@@ -582,7 +585,32 @@ $('fNew').onclick=()=>{Store.setMeta({first:1});$('dF').close()};$('fLink').oncl
 $('bkSave').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Store.dump()],{type:'application/json'}));a.download='drinks-backup-'+dayOf(Date.now())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
 $('bkOpen').onclick=()=>asAdmin(()=>$('bkF').click());$('bkF').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await Store.load(await f.text());toast('النسخة رجعت.')}catch{toast('الملف ده مش نسخة احتياطية من الدفتر.')}};
 
-document.addEventListener('click',e=>{if(e.target.closest('[data-x]')||e.target.tagName==='DIALOG'&&e.target.id!=='dF')e.target.closest('dialog').close()});
+// الدخول بالاسم والباسورد لما لينك الشيت يبقى في config.js
+const CFG=String(window.DRINKS_SYNC_URL||'').trim();
+let gMode='',gBusy=false;
+const gErr={user:'الاسم ده مش موجود. اتأكد إن المدير ضافه وإن موبايله اتزامن.',pw:'الباسورد غلط.',locked:'محاولات غلط كتير. استنى ربع ساعة وجرّب تاني.',notfresh:'الدفتر ده متجهّز قبل كده. ادخل باسمك.',fresh:'الدفتر لسه ما اتجهزش. المدير لازم يفتحه الأول.'};
+async function showGate(why){$('gI').innerHTML=bigGlass;$('gGo').disabled=true;$('gGo').textContent='…';$('gM').textContent='بيتصل بالدفتر…';$('gNw').hidden=$('gPw').hidden=true;$('gT').textContent='دفتر المشاريب';if(!$('dG').open)$('dG').showModal();
+ try{gMode=(await Store.call(CFG,{hello:1})).fresh?'setup':'login'}
+ catch(e){gMode='retry';$('gM').textContent=e?.code==='net'?'أول مرة على الموبايل ده محتاج نت. وصّل النت ودوس «جرّب تاني».':ERR[e?.code]||ERR.server;$('gGo').textContent='جرّب تاني';$('gGo').disabled=false;return}
+ $('gNw').hidden=$('gPw').hidden=false;$('gGo').disabled=false;
+ if(gMode==='setup'){$('gT').textContent='أهلاً بيك في دفتر المشاريب';$('gM').textContent='أول مرة: اعمل حساب المدير. بالاسم والباسورد دول هتدخل، وتضيف الباقيين من صفحة الشيفتات.';$('gGo').textContent='جهّز الدفتر'}
+ else{$('gM').textContent=why==='again'?'الدخول اتغيّر. ادخل باسمك وباسوردك تاني، واللي مسجل على الموبايل مش هيضيع.':'ادخل بالاسم والباسورد اللي المدير عملهولك.';$('gGo').textContent='دخول'}
+ $('gN').focus()}
+$('dG').addEventListener('cancel',e=>e.preventDefault());
+$('gF').onsubmit=async e=>{e.preventDefault();if(gBusy)return;if(gMode==='retry')return showGate();
+ const name=$('gN').value.trim().replace(/\s+/g,' '),pw=latin($('gP').value);if(!name){toast('اكتب اسمك.');return $('gN').focus()}if(pw.length<4){toast('الباسورد 4 حروف أو أرقام على الأقل.');return $('gP').focus()}
+ gBusy=true;const b=$('gGo'),t0=b.textContent;b.disabled=true;b.textContent='لحظة…';
+ try{if(gMode==='setup'){const{key}=await Store.call(CFG,{setup:1});await Store.link(CFG,key);const salt=b64(crypto.getRandomValues(new Uint8Array(16))),h=await hash(pw,salt),id=uid();
+   await write('staff/'+id,r=>r.set({name,salt,hash:h,adm:true}));await Store.setMeta({first:1,me:id});unlocked=picked=true;$('dG').close();go('items');toast('الدفتر اتجهّز. راجع الأسعار، وضيف الباقيين من صفحة الشيفتات.')}
+  else{const st=await Store.call(CFG,{salt:name}),j=await Store.call(CFG,{login:{id:st.id,hash:await hash(pw,st.salt)}});
+   Store.meta().url?await Store.rekey(j.key):await Store.link(CFG,j.key);await Store.setMeta({first:1,me:st.id});unlocked=!!j.adm;picked=true;$('dG').close();go(D.products.size?'orders':'items');toast('أهلاً '+j.name)}
+  $('gP').value=''}
+ catch(x){toast(gErr[x?.code]||ERR[x?.code]||'ماقدرتش أدخل. جرّب تاني.');$('gP').value=''}
+ finally{gBusy=false;b.disabled=false;b.textContent=t0;netDraw()}};
+$('lkOut').onclick=async()=>{if(Store.status.pending)await Store.sync();if(Store.status.pending)return toast('فيه تسجيلات لسه ما اتبعتتش. وصّل النت الأول.');await Store.wipe();location.reload()};
+if(CFG)Store.ready().then(()=>{if(!Store.meta().url)showGate()});
+
+document.addEventListener('click',e=>{if(e.target.closest('[data-x]')||e.target.tagName==='DIALOG'&&!['dF','dG'].includes(e.target.id))e.target.closest('dialog').close()});
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('close',()=>document.body.append($('toast')));
 
 async function start(s){
@@ -593,7 +621,7 @@ async function start(s){
  try{db=await C?.use('db')}catch{}
  if(!db){clearTimeout(late);return note(dead)}
  const sub=(k,q)=>q.onSnapshot(n=>{D[k]=new Map(n.docs.map(d=>[d.id,d.data()]));if(!n.metadata.fromCache)fresh[k]=true;if(k==='log')derive();
-  if(ready()){clearTimeout(late);note('');if(!picked&&!D.products.size){go('items');if(!Store.meta().first&&!Store.meta().url)$('dF').showModal()}picked=true}draw();netDraw()},()=>{clearTimeout(late);fresh[k]=false;note('الاتصال بالدفتر وقف. اقفل الصفحة وافتحها تاني.')});
+  if(ready()){clearTimeout(late);note('');if(!picked&&!D.products.size){go('items');if(!Store.meta().first&&!Store.meta().url&&!CFG)$('dF').showModal()}picked=true}draw();netDraw()},()=>{clearTimeout(late);fresh[k]=false;note('الاتصال بالدفتر وقف. اقفل الصفحة وافتحها تاني.')});
  sub('products',db.collection('products'));sub('people',db.collection('people'));sub('staff',db.collection('staff'));sub('shifts',db.collection('shifts').orderBy('start','desc').limit(1000));sub('log',db.collection('log').orderBy('day','desc').limit(1000));
  setInterval(draw,60000);
 }
